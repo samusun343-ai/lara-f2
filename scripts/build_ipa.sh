@@ -7,6 +7,11 @@ mkdir -p build
 echo "Build Started!"
 echo
 
+# Keep the raw xcodebuild output in build/xcodebuild.log (the workflow uploads
+# it for PRs) and stream the pretty output at the same time. On failure, print
+# the actual compiler/linker errors: xcpretty alone swallows them, which made
+# CI builds fail with exit 65 and no visible diagnostics.
+set +e
 xcodebuild \
   -project lara.xcodeproj \
   -scheme lara \
@@ -18,7 +23,18 @@ xcodebuild \
   CODE_SIGN_IDENTITY="" \
   CODE_SIGN_ENTITLEMENTS="Config/lara.entitlements" \
   archive \
-  -archivePath "$PWD/build/lara.xcarchive" 2>&1 | xcpretty
+  -archivePath "$PWD/build/lara.xcarchive" 2>&1 | tee build/xcodebuild.log | xcpretty
+RC=${PIPESTATUS[0]}
+set -e
+
+if [ "$RC" -ne 0 ]; then
+  echo
+  echo "xcodebuild failed (exit $RC). Compiler/linker errors:"
+  grep -nE "error: |fatal error: |Undefined symbol|ld: " build/xcodebuild.log | head -40 || true
+  echo "----- raw log tail -----"
+  tail -60 build/xcodebuild.log || true
+  exit "$RC"
+fi
 
 APP_PATH="$PWD/build/lara.xcarchive/Products/Applications/lara.app"
 if [ ! -d "$APP_PATH" ]; then

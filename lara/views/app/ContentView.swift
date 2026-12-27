@@ -84,6 +84,11 @@ struct ContentView: View {
                 }
             }) {
                 Button((mgr.dsattempted && mgr.dsfailed) ? "Retry Exploit" : "Run Exploit", action: {
+                    // offsets_init() is cache-only; without ensureProfileForStartup()
+                    // a first-launch fetch failure (empty/invalid cache) can never
+                    // heal from Retry, leaving ds_run() blocked with
+                    // "no valid signed profile". Mirror the startup path.
+                    _ = RemoteProfileUpdater.shared.ensureProfileForStartup()
                     offsets_init()
                     mgr.run()
                 })

@@ -41,7 +41,7 @@ struct lara: App {
             toggleka()
         }
         
-        if !CommandLine.arguments.contains("-lifetest") {
+        if !CommandLine.arguments.contains("-lifetest") && !CommandLine.arguments.contains("-sysinit") && !CommandLine.arguments.contains("-sigtermtest") {
             globallogger.capture()
         }
     }
@@ -99,7 +99,7 @@ struct lara: App {
                 IconThemeFixupView()
             }
             .onAppear {
-                let isAutorun = CommandLine.arguments.contains("-autorun") || CommandLine.arguments.contains("-primtest") || CommandLine.arguments.contains("-rcprobe") || CommandLine.arguments.contains("-rctest") || CommandLine.arguments.contains("-rcdump2") || CommandLine.arguments.contains("-rcdump3") || CommandLine.arguments.contains("-lifetest")
+                let isAutorun = CommandLine.arguments.contains("-autorun") || CommandLine.arguments.contains("-primtest") || CommandLine.arguments.contains("-rcprobe") || CommandLine.arguments.contains("-rctest") || CommandLine.arguments.contains("-rcdump2") || CommandLine.arguments.contains("-rcdump3") || CommandLine.arguments.contains("-lifetest") || CommandLine.arguments.contains("-sysinit") || CommandLine.arguments.contains("-sigtermtest")
                 gAutorunMode = isAutorun
                 if isAutorun {
                     let docsPath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!.path
@@ -188,6 +188,51 @@ struct lara: App {
                                                 }
                                             }
                                         }
+                                    }
+                                    return
+                                }
+                                if CommandLine.arguments.contains("-sysinit") {
+                                    print("[sysinit] ds_run success=\(success ? 1 : 0) dsready=\(mgr.dsready)")
+                                    fflush(stdout)
+                                    if !success {
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { exit(1) }
+                                        return
+                                    }
+                                    let sysCb: @convention(c) (UnsafePointer<CChar>?) -> Void = { msg in
+                                        if let msg = msg {
+                                            print("\(String(cString: msg))")
+                                            fflush(stdout)
+                                        }
+                                    }
+                                    vfs_setlogcallback(sysCb)
+                                    sbx_setlogcallback(sysCb)
+                                    DispatchQueue.global(qos: .userInitiated).async {
+                                        print("[sysinit] running vfs_init sequentially")
+                                        fflush(stdout)
+                                        let vr = vfs_init()
+                                        print("[sysinit] vfs_init rc=\(vr) vfs_isready=\(vfs_isready())")
+                                        fflush(stdout)
+                                        usleep(500_000)
+                                        print("[sysinit] running sbx_escape sequentially")
+                                        fflush(stdout)
+                                        let sr = sbx_escape(ds_get_our_proc())
+                                        print("[sysinit] sbx_escape rc=\(sr)")
+                                        fflush(stdout)
+                                        usleep(2_000_000)
+                                        DispatchQueue.main.async {
+                                            print("[sysinit] teardown+exit")
+                                            fflush(stdout)
+                                            mgr.teardownForLifecycle(reason: "sysinit-done", reinitAfter: false)
+                                            exit((vr == 0 && sr == 0) ? 0 : 2)
+                                        }
+                                    }
+                                    return
+                                }
+                                if CommandLine.arguments.contains("-sigtermtest") && success {
+                                    print("[sigtermtest] raising SIGTERM after init")
+                                    fflush(stdout)
+                                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                                        raise(SIGTERM)
                                     }
                                     return
                                 }
@@ -354,19 +399,19 @@ struct lara: App {
         case .inactive:
             print("[lifecycle] scene inactive")
             fflush(stdout)
-            if !CommandLine.arguments.contains("-lifetest") { globallogger.stopcapture() }
+            if !CommandLine.arguments.contains("-lifetest") && !CommandLine.arguments.contains("-sysinit") && !CommandLine.arguments.contains("-sigtermtest") { globallogger.stopcapture() }
             handlebg("inactive")
 
         case .background:
             print("[lifecycle] scene background")
             fflush(stdout)
-            if !CommandLine.arguments.contains("-lifetest") { globallogger.stopcapture() }
+            if !CommandLine.arguments.contains("-lifetest") && !CommandLine.arguments.contains("-sysinit") && !CommandLine.arguments.contains("-sigtermtest") { globallogger.stopcapture() }
             handlebg("background")
 
         case .active:
             print("[lifecycle] scene active")
             fflush(stdout)
-            if !CommandLine.arguments.contains("-lifetest") { globallogger.capture() }
+            if !CommandLine.arguments.contains("-lifetest") && !CommandLine.arguments.contains("-sysinit") && !CommandLine.arguments.contains("-sigtermtest") { globallogger.capture() }
             iconthememgr.startPendingFixupIfPossible()
             mgr.handleSceneBecameActive()
 

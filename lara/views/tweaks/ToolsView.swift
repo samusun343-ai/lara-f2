@@ -133,6 +133,14 @@ struct ToolsView: View {
                         }
                     }
                 }
+                Button("Gravity Lite (Wasm) Probe") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        let n = gravitylite_run()
+                        DispatchQueue.main.async {
+                            status = "Gravity Lite done: mask=\(n) - see Logs ([SMARTIO-TRIG] gravity:)"
+                        }
+                    }
+                }
             } header: {
                 Text("SmartIO")
             } footer: {

@@ -26,6 +26,7 @@ int runner_probe_run(void);  // E5 boot/unlock trigger-store census (Shortcuts/M
 int syshost_probe_run(void);  // system-surfaces + signed-host census (SB auto-launch hosts, IconState/WebClips/installd)
 int chain_build_run(void);  // clean full-sequence build (S0 voip eligibility -> S3 wasm hosting -> S4 stores; mask bit0/1/2)
 int sbtweak_probe_run(void);  // SB-tweak target stage (T0 SB pid -> T2 wasm ready -> T3 fault guard; mask bit0/1/2)
+int gravitylite_run(void);  // Wasm Gravity Lite payload host check + SB delivery staging (mask bit0 GL-OK bit1 SB located)
 #ifdef __cplusplus
 }
 #endif

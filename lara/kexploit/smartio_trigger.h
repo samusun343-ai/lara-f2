@@ -22,6 +22,7 @@ int dekker_stress_run(void);  // bounded IOSurface/DART churn stress (research v
 int cgpdf_shading_probe_run(void);  // CoreGraphics PDF Type5 shading crash-oracle probe (may crash app)
 int wasm_probe_run(void);  // JSC WebAssembly baseline probe (NO-WASM/WASM-OK/exc)
 int persist_probe_run(void);  // persistence-surface write map + LaunchDaemons list
+int runner_probe_run(void);  // E5 boot/unlock trigger-store census (Shortcuts/MDM/persona prefs)
 #ifdef __cplusplus
 }
 #endif

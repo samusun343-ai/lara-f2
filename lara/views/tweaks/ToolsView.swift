@@ -101,6 +101,14 @@ struct ToolsView: View {
                         }
                     }
                 }
+                Button("Runner Trigger-Store Probe") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        let n = runner_probe_run()
+                        DispatchQueue.main.async {
+                            status = "Runner probe done: readable=\(n) - see Logs ([SMARTIO-TRIG] runner:)"
+                        }
+                    }
+                }
             } header: {
                 Text("SmartIO")
             } footer: {

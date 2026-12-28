@@ -278,13 +278,6 @@ struct lara: App {
                                         exit(0)
                                     }
                                 }
-                                if CommandLine.arguments.contains("-smartio") && success {
-                                    ds_smartio_probe()
-                                    fflush(stdout)
-                                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                                        exit(0)
-                                    }
-                                }
                                 if CommandLine.arguments.contains("-captest") && success {
                                     let p = ds_get_our_proc()
                                     var ok = 0

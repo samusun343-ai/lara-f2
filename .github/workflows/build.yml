@@ -28,7 +28,17 @@ jobs:
         run: xcodebuild -version
 
       - name: install ldid
-        run: brew install ldid
+        # brew install ldid hangs on macos-26-intel (no bottle ->
+        # source build / auto-update stall; two runs died at this
+        # step). Use the prebuilt Procursus binary instead.
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -L --fail --retry 3 --max-time 120 \
+            -o "$RUNNER_TEMP/bin/ldid" \
+            https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_macosx_x86_64
+          chmod +x "$RUNNER_TEMP/bin/ldid"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          ldid 2>&1 | head -2 || true
 
       - name: build
         run: |

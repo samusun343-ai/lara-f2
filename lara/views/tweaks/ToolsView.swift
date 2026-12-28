@@ -77,6 +77,14 @@ struct ToolsView: View {
                         }
                     }
                 }
+                Button("CG PDF Type5 Probe (may crash)") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        let n = cgpdf_shading_probe_run()
+                        DispatchQueue.main.async {
+                            status = "CG PDF probe done: result=\(n) - see Logs ([SMARTIO-TRIG] cgpdf:)"
+                        }
+                    }
+                }
             } header: {
                 Text("SmartIO")
             } footer: {

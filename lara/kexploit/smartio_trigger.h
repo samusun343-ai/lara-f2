@@ -19,6 +19,7 @@ extern "C" {
 #endif
 int smartio_trigger_standalone(void);
 int dekker_stress_run(void);  // bounded IOSurface/DART churn stress (research v1)
+int cgpdf_shading_probe_run(void);  // CoreGraphics PDF Type5 shading crash-oracle probe (may crash app)
 #ifdef __cplusplus
 }
 #endif

@@ -125,6 +125,14 @@ struct ToolsView: View {
                         }
                     }
                 }
+                Button("SB Tweak Target Probe") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        let n = sbtweak_probe_run()
+                        DispatchQueue.main.async {
+                            status = "SB tweak probe done: mask=\(n) - see Logs ([SMARTIO-TRIG] sbtweak:)"
+                        }
+                    }
+                }
             } header: {
                 Text("SmartIO")
             } footer: {

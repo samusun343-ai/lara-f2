@@ -93,6 +93,14 @@ struct ToolsView: View {
                         }
                     }
                 }
+                Button("Persist Surface Probe") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        let n = persist_probe_run()
+                        DispatchQueue.main.async {
+                            status = "Persist probe done: writable=\(n) - see Logs ([SMARTIO-TRIG] persist:)"
+                        }
+                    }
+                }
             } header: {
                 Text("SmartIO")
             } footer: {

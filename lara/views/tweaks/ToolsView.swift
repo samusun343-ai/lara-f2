@@ -53,6 +53,29 @@ struct ToolsView: View {
             }
 
             Section {
+                Button("SmartIO Probe (read-only)") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        let n = research_smartio()
+                        DispatchQueue.main.async {
+                            status = "SmartIO probe done: \(n) services - see Logs ([SMARTIO-PROBE])"
+                        }
+                    }
+                }
+                Button("SmartIO Fire Trigger") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        let opened = smartio_trigger_standalone()
+                        DispatchQueue.main.async {
+                            status = "SmartIO trigger done: opened=\(opened) - see Logs ([SMARTIO-TRIG])"
+                        }
+                    }
+                }
+            } header: {
+                Text("SmartIO")
+            } footer: {
+                Text("Standalone SmartIO user-client calls (selectors 3/1/2; selector 0 _extForcePanic is never called). Results are logged; no exploit needed.")
+            }
+
+            Section {
                 HStack {
                     Text("ASLR:")
                     

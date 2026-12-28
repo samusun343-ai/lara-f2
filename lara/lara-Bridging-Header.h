@@ -21,6 +21,7 @@
 #import "decrypt.h"
 #import "persistence.h"
 #import "smartio_research.h"
+#import "smartio_trigger.h"
 #import "ota.h"
 #import "screentime.h"
 

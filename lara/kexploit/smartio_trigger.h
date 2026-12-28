@@ -1,0 +1,23 @@
+//
+//  smartio_trigger.h
+//  Cyanide
+//
+//  Standalone SmartIO phase-2 trigger attempt (Settings entry, no
+//  exploit chain required): open the AppleSmartIO user client and call
+//  its external methods, above all selector 3 (_extQueryPerf), which
+//  sends OP 16 to the SmartIO ASC and copies a 0x988-byte PerfData
+//  block out. The ASC-side handler for that query walks the segment
+//  table (the 24A446 sentinel-entry stale-index bug, fixed by one
+//  inserted instruction in 24B119). Selector 0 (_extForcePanic) is
+//  never called. All results are logged unbuffered ([SMARTIO-TRIG]).
+//
+
+#import <Foundation/Foundation.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+int smartio_trigger_standalone(void);
+#ifdef __cplusplus
+}
+#endif

@@ -85,6 +85,14 @@ struct ToolsView: View {
                         }
                     }
                 }
+                Button("Wasm/JSC Probe") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        let n = wasm_probe_run()
+                        DispatchQueue.main.async {
+                            status = "Wasm probe done: result=\(n) - see Logs ([SMARTIO-TRIG] wasm:)"
+                        }
+                    }
+                }
             } header: {
                 Text("SmartIO")
             } footer: {

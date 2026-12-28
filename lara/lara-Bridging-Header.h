@@ -20,6 +20,7 @@
 #import "rctest.h"
 #import "decrypt.h"
 #import "persistence.h"
+#import "smartio_research.h"
 #import "ota.h"
 #import "screentime.h"
 

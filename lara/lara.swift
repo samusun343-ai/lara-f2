@@ -125,6 +125,7 @@ struct lara: App {
                 _ = RemoteProfileUpdater.shared.ensureProfileForStartup()
                 offsets_init()
                 init_offsets()
+                _ = research_smartio()
                 if !CommandLine.arguments.contains("-profiletest") && !CommandLine.arguments.contains("-profilenet") {
                     RemoteProfileUpdater.shared.startAsync()
                 }

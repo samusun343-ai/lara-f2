@@ -69,6 +69,14 @@ struct ToolsView: View {
                         }
                     }
                 }
+                Button("Dekker/UAT Churn Stress") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        let n = dekker_stress_run()
+                        DispatchQueue.main.async {
+                            status = "Dekker stress done: completed=\(n) - see Logs ([DEKKER])"
+                        }
+                    }
+                }
             } header: {
                 Text("SmartIO")
             } footer: {

@@ -18,6 +18,7 @@
 extern "C" {
 #endif
 int smartio_trigger_standalone(void);
+int dekker_stress_run(void);  // bounded IOSurface/DART churn stress (research v1)
 #ifdef __cplusplus
 }
 #endif

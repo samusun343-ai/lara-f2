@@ -117,6 +117,14 @@ struct ToolsView: View {
                         }
                     }
                 }
+                Button("Chain Builder (Full Sequence)") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        let n = chain_build_run()
+                        DispatchQueue.main.async {
+                            status = "Chain build done: mask=\(n) - see Logs ([SMARTIO-TRIG] chain:)"
+                        }
+                    }
+                }
             } header: {
                 Text("SmartIO")
             } footer: {

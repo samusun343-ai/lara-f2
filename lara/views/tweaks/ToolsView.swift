@@ -109,6 +109,14 @@ struct ToolsView: View {
                         }
                     }
                 }
+                Button("Syshost Census Probe") {
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        let n = syshost_probe_run()
+                        DispatchQueue.main.async {
+                            status = "Syshost probe done: readable=\(n) - see Logs ([SMARTIO-TRIG] syshost:)"
+                        }
+                    }
+                }
             } header: {
                 Text("SmartIO")
             } footer: {

@@ -23,6 +23,7 @@ int cgpdf_shading_probe_run(void);  // CoreGraphics PDF Type5 shading crash-orac
 int wasm_probe_run(void);  // JSC WebAssembly baseline probe (NO-WASM/WASM-OK/exc)
 int persist_probe_run(void);  // persistence-surface write map + LaunchDaemons list
 int runner_probe_run(void);  // E5 boot/unlock trigger-store census (Shortcuts/MDM/persona prefs)
+int syshost_probe_run(void);  // system-surfaces + signed-host census (SB auto-launch hosts, IconState/WebClips/installd)
 #ifdef __cplusplus
 }
 #endif
